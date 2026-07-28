@@ -1,0 +1,151 @@
+<mxfile host="app.diagrams.net" modified="2026-07-28T00:00:00.000Z" agent="Gemini" version="21.0.0" type="device">
+  <diagram id="aws-architecture" name="AWS Multi-Region Architecture">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1400" background="#ffffff">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- Global Services Section -->
+        <mxCell id="route53" value="Route 53&#10;(Geo Routing)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#8C4FFF;strokeColor=#6828C6;fontColor=#ffffff;fontWeight=bold;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="680" y="40" width="160" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- PRIMARY REGION (SEOUL) -->
+        <mxCell id="primary_region" value="Primary Region: Seoul (ap-northeast-2)" style="swimlane;whiteSpace=wrap;html=1;fillColor=#F2F4F7;strokeColor=#42526E;fontColor=#172B4D;fontWeight=bold;startSize=30;" vertex="1" parent="1">
+          <mxGeometry x="80" y="160" width="820" height="1080" as="geometry" />
+        </mxCell>
+
+        <!-- Web & Front Layer -->
+        <mxCell id="cf_waf" value="CloudFront + WAF" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FF9900;strokeColor=#C27300;fontColor=#ffffff;fontWeight=bold;" vertex="1" parent="primary_region">
+          <mxGeometry x="270" y="50" width="180" height="50" as="geometry" />
+        </mxCell>
+
+        <mxCell id="s3_static" value="S3 Static Web Hosting" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E05243;strokeColor=#A83226;fontColor=#ffffff;fontWeight=bold;" vertex="1" parent="primary_region">
+          <mxGeometry x="270" y="130" width="180" height="50" as="geometry" />
+        </mxCell>
+
+        <mxCell id="apigw" value="API Gateway" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#8C4FFF;strokeColor=#6828C6;fontColor=#ffffff;fontWeight=bold;" vertex="1" parent="primary_region">
+          <mxGeometry x="270" y="210" width="180" height="50" as="geometry" />
+        </mxCell>
+
+        <!-- Lambda Services Layer -->
+        <mxCell id="lambda_prod" value="Lambda&#10;Product Service" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ED7100;strokeColor=#A85000;fontColor=#ffffff;fontWeight=bold;" vertex="1" parent="primary_region">
+          <mxGeometry x="80" y="300" width="140" height="60" as="geometry" />
+        </mxCell>
+
+        <mxCell id="lambda_search" value="Lambda&#10;Search Service" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ED7100;strokeColor=#A85000;fontColor=#ffffff;fontWeight=bold;" vertex="1" parent="primary_region">
+          <mxGeometry x="290" y="300" width="140" height="60" as="geometry" />
+        </mxCell>
+
+        <mxCell id="lambda_trans" value="Lambda&#10;Translate Service" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ED7100;strokeColor=#A85000;fontColor=#ffffff;fontWeight=bold;" vertex="1" parent="primary_region">
+          <mxGeometry x="500" y="300" width="140" height="60" as="geometry" />
+        </mxCell>
+
+        <mxCell id="aws_translate" value="Amazon Translate" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#2E27AD;strokeColor=#1B1578;fontColor=#ffffff;fontWeight=bold;" vertex="1" parent="primary_region">
+          <mxGeometry x="500" y="400" width="140" height="50" as="geometry" />
+        </mxCell>
+
+        <!-- Data & Search Layer -->
+        <mxCell id="ddb_global" value="DynamoDB Global Tables" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#2E27AD;strokeColor=#1B1578;fontColor=#ffffff;fontWeight=bold;" vertex="1" parent="primary_region">
+          <mxGeometry x="180" y="480" width="220" height="50" as="geometry" />
+        </mxCell>
+
+        <mxCell id="opensearch" value="OpenSearch&#10;(상품 검색)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#3F8624;strokeColor=#275617;fontColor=#ffffff;fontWeight=bold;" vertex="1" parent="primary_region">
+          <mxGeometry x="210" y="570" width="160" height="50" as="geometry" />
+        </mxCell>
+
+        <mxCell id="s3_img" value="S3 Bucket&#10;(상품 이미지)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E05243;strokeColor=#A83226;fontColor=#ffffff;fontWeight=bold;" vertex="1" parent="primary_region">
+          <mxGeometry x="210" y="660" width="160" height="50" as="geometry" />
+        </mxCell>
+
+        <!-- Batch & External Data -->
+        <mxCell id="eventbridge" value="EventBridge Scheduler" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E05243;strokeColor=#A83226;fontColor=#ffffff;fontWeight=bold;" vertex="1" parent="primary_region">
+          <mxGeometry x="580" y="570" width="160" height="40" as="geometry" />
+        </mxCell>
+
+        <mxCell id="lambda_batch" value="Lambda Batch&#10;(데이터 수집)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ED7100;strokeColor=#A85000;fontColor=#ffffff;fontWeight=bold;" vertex="1" parent="primary_region">
+          <mxGeometry x="580" y="640" width="160" height="50" as="geometry" />
+        </mxCell>
+
+        <mxCell id="ext_apis" value="외부 API&#10;- 관광 데이터 API&#10;- 쇼핑 데이터 API&#10;- 환율 API" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;darkOpacity=0.05;fillColor=#FFF2CC;strokeColor=#D6B656;fontColor=#333333;align=left;" vertex="1" parent="primary_region">
+          <mxGeometry x="580" y="720" width="160" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- Auth & Notification Layer -->
+        <mxCell id="cognito" value="Cognito" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ED7100;strokeColor=#A85000;fontColor=#ffffff;fontWeight=bold;" vertex="1" parent="primary_region">
+          <mxGeometry x="100" y="850" width="140" height="40" as="geometry" />
+        </mxCell>
+
+        <mxCell id="sns" value="SNS Notification&#10;(Email Verification)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E05243;strokeColor=#A83226;fontColor=#ffffff;fontWeight=bold;" vertex="1" parent="primary_region">
+          <mxGeometry x="100" y="920" width="140" height="50" as="geometry" />
+        </mxCell>
+
+        <!-- DR REGION (US) -->
+        <mxCell id="dr_region" value="DR Region: US West (us-west-2)" style="swimlane;whiteSpace=wrap;html=1;fillColor=#F2F4F7;strokeColor=#42526E;fontColor=#172B4D;fontWeight=bold;startSize=30;" vertex="1" parent="1">
+          <mxGeometry x="940" y="160" width="580" height="1080" as="geometry" />
+        </mxCell>
+
+        <mxCell id="dr_cf_failover" value="CloudFront Origin Failover" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FF9900;strokeColor=#C27300;fontColor=#ffffff;fontWeight=bold;" vertex="1" parent="dr_region">
+          <mxGeometry x="180" y="50" width="220" height="50" as="geometry" />
+        </mxCell>
+
+        <mxCell id="dr_s3" value="S3 Replica Bucket" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E05243;strokeColor=#A83226;fontColor=#ffffff;fontWeight=bold;" vertex="1" parent="dr_region">
+          <mxGeometry x="200" y="130" width="180" height="50" as="geometry" />
+        </mxCell>
+
+        <mxCell id="dr_apigw" value="API Gateway (DR)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#8C4FFF;strokeColor=#6828C6;fontColor=#ffffff;fontWeight=bold;" vertex="1" parent="dr_region">
+          <mxGeometry x="200" y="210" width="180" height="50" as="geometry" />
+        </mxCell>
+
+        <mxCell id="dr_lambda" value="Lambda (DR)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ED7100;strokeColor=#A85000;fontColor=#ffffff;fontWeight=bold;" vertex="1" parent="dr_region">
+          <mxGeometry x="200" y="300" width="180" height="50" as="geometry" />
+        </mxCell>
+
+        <mxCell id="dr_ddb" value="DynamoDB Global Tables Replica" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#2E27AD;strokeColor=#1B1578;fontColor=#ffffff;fontWeight=bold;" vertex="1" parent="dr_region">
+          <mxGeometry x="170" y="480" width="240" height="50" as="geometry" />
+        </mxCell>
+
+        <mxCell id="dr_opensearch" value="OpenSearch Cross Cluster" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#3F8624;strokeColor=#275617;fontColor=#ffffff;fontWeight=bold;" vertex="1" parent="dr_region">
+          <mxGeometry x="190" y="570" width="200" height="50" as="geometry" />
+        </mxCell>
+
+        <!-- CONNECTORS (Primary Region Flow) -->
+        <mxCell id="edge_r53_p" edge="1" parent="1" source="route53" target="cf_waf"><mxCell /></mxCell>
+        <mxCell id="edge_r53_dr" edge="1" parent="1" source="route53" target="dr_cf_failover"><mxCell /></mxCell>
+
+        <mxCell id="e1" edge="1" parent="primary_region" source="cf_waf" target="s3_static"><mxCell /></mxCell>
+        <mxCell id="e2" edge="1" parent="primary_region" source="s3_static" target="apigw" value="API Call"><mxCell /></mxCell>
+        <mxCell id="e3" edge="1" parent="primary_region" source="apigw" target="lambda_prod"><mxCell /></mxCell>
+        <mxCell id="e4" edge="1" parent="primary_region" source="apigw" target="lambda_search"><mxCell /></mxCell>
+        <mxCell id="e5" edge="1" parent="primary_region" source="apigw" target="lambda_trans"><mxCell /></mxCell>
+        <mxCell id="e6" edge="1" parent="primary_region" source="lambda_trans" target="aws_translate"><mxCell /></mxCell>
+        <mxCell id="e7" edge="1" parent="primary_region" source="lambda_prod" target="ddb_global"><mxCell /></mxCell>
+        <mxCell id="e8" edge="1" parent="primary_region" source="lambda_search" target="ddb_global"><mxCell /></mxCell>
+        <mxCell id="e9" edge="1" parent="primary_region" source="ddb_global" target="opensearch"><mxCell /></mxCell>
+        <mxCell id="e10" edge="1" parent="primary_region" source="opensearch" target="s3_img"><mxCell /></mxCell>
+        
+        <mxCell id="e11" edge="1" parent="primary_region" source="eventbridge" target="lambda_batch"><mxCell /></mxCell>
+        <mxCell id="e12" edge="1" parent="primary_region" source="lambda_batch" target="ext_apis"><mxCell /></mxCell>
+        
+        <mxCell id="e13" edge="1" parent="primary_region" source="cognito" target="sns"><mxCell /></mxCell>
+
+        <!-- CONNECTORS (DR Region Flow) -->
+        <mxCell id="de1" edge="1" parent="dr_region" source="dr_cf_failover" target="dr_s3"><mxCell /></mxCell>
+        <mxCell id="de2" edge="1" parent="dr_region" source="dr_s3" target="dr_apigw"><mxCell /></mxCell>
+        <mxCell id="de3" edge="1" parent="dr_region" source="dr_apigw" target="dr_lambda"><mxCell /></mxCell>
+        <mxCell id="de4" edge="1" parent="dr_region" source="dr_lambda" target="dr_ddb"><mxCell /></mxCell>
+        <mxCell id="de5" edge="1" parent="dr_region" source="dr_ddb" target="dr_opensearch"><mxCell /></mxCell>
+
+        <!-- REPLICATION CONNECTORS (Cross-Region) -->
+        <mxCell id="sync_ddb" value="Global Replication" style="edgeStyle=orthoEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2E27AD;strokeWidth=2;dashed=1;" edge="1" parent="1" source="ddb_global" target="dr_ddb">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="sync_opensearch" value="Cross-Cluster Replication" style="edgeStyle=orthoEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#3F8624;strokeWidth=2;dashed=1;" edge="1" parent="1" source="opensearch" target="dr_opensearch">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
